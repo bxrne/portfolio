@@ -10,7 +10,8 @@
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "*.bxrne.com/*", "zone_name": "bxrne.com" }
+    { "pattern": "bxrne.com/*", "zone_name": "bxrne.com" },
+    { "pattern": "www.bxrne.com/*", "zone_name": "bxrne.com" }
   ],
   "observability": {
     "enabled": false,

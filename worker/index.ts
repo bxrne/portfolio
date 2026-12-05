@@ -100,10 +100,13 @@ export default {
       headers.set(name, value);
     }
 
-    if (pathname.startsWith("/_app/immutable/")) {
+    if (pathname.startsWith("/_astro/")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
-    } else if (pathname.startsWith("/_app/")) {
-      headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      headers.set("CDN-Cache-Control", "public, max-age=31536000, immutable");
+    } else {
+      headers.set("Cache-Control", "no-store");
+      headers.set("CDN-Cache-Control", "no-store");
+      headers.set("Cloudflare-CDN-Cache-Control", "no-store");
     }
 
     return new Response(upstream.body, {
