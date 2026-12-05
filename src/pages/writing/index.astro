@@ -1,176 +1,54 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import { readingTime } from "@lib/utils";
-import { TAGS } from "@lib/tags";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import { BLOG } from "@consts";
 
-const posts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
+const data = (await getCollection("blog"))
+  .filter(post => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-function tagList(post: CollectionEntry<"blog">): string[] {
-  const tags = post.data.tags ?? [];
-  return tags.filter((tag) => (TAGS as readonly string[]).includes(tag));
-}
+type Acc = {
+  [year: string]: CollectionEntry<"blog">[];
+};
 
-const knownTags = TAGS.filter((tag) =>
-  posts.some((post) => tagList(post).includes(tag)),
-);
+const posts = data.reduce((acc: Acc, post) => {
+  const year = post.data.date.getFullYear().toString();
+  if (!acc[year]) {
+    acc[year] = [];
+  }
+  acc[year].push(post);
+  return acc;
+}, {});
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-  }).format(date);
+const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
 ---
 
-<PageLayout title="Writing" description="Notes on software and its design. Human written.">
-  <div class="pt-4">
-    <div class="border-2" style="border-color: var(--border);">
-      <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-        <span class="flex-1" style="text-align: center;">writing</span>
+<PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate font-display text-2xl font-semibold text-black dark:text-white">
+        Writing
       </div>
-
-      <div class="border-t-2" style="border-color: var(--border);">
-        <div class="p-4 space-y-4">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label class="flex-1 min-w-0">
-              <span class="sr-only">Search writing</span>
-              <input
-                id="writing-search"
-                type="search"
-                placeholder="Search writing"
-                autocomplete="off"
-                class="w-full border-2 bg-transparent px-3 py-2 text-sm"
-                style="border-color: var(--border);"
-              />
-            </label>
-          </div>
-
-          <div class="flex flex-wrap gap-2" id="writing-tags" role="list" aria-label="Tags">
-            <button type="button" class="tag-chip border-2 px-2 py-1 text-xs" data-tag="" aria-pressed="true" style="border-color: var(--border);">
-              all
-            </button>
-            {knownTags.map((tag) => (
-              <button type="button" class="tag-chip border-2 px-2 py-1 text-xs" data-tag={tag} aria-pressed="false" style="border-color: var(--border);">
-                {tag}
-              </button>
-            ))}
-          </div>
-
-          <p id="writing-status" class="text-xs" style="color: var(--muted);" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <ul id="writing-list" class="divide-y-2" style="border-top: 2px solid var(--border);">
-        {posts.map((post) => (
-          <li
-            class="writing-item"
-            data-title={post.data.title}
-            data-description={post.data.description}
-            data-date={formatDate(post.data.date)}
-            data-date-iso={post.data.date.toISOString()}
-            data-reading={readingTime(post.body ?? "")}
-            data-tags={tagList(post).join(" ")}
-            data-slug={post.slug}
-          >
-            <a href={`/writing/${post.slug}`} class="no-bracket block px-4 py-3 hover:bg-black/5">
-              <span class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                <span class="min-w-0">
-                  <span class="text-sm font-bold block">{post.data.title}</span>
-                  <span class="text-xs mt-1 block" style="color: var(--muted);">{post.data.description}</span>
-                </span>
-                <span class="text-xs shrink-0 sm:text-right" style="color: var(--muted);">
-                  <span class="block">{formatDate(post.data.date)}</span>
-                  <span class="block">{readingTime(post.body ?? "")}</span>
-                </span>
-              </span>
-              {tagList(post).length > 0 && (
-                <span class="mt-2 flex flex-wrap gap-1.5">
-                  {tagList(post).map((tag) => (
-                    <span class="border px-1.5 py-0.5 text-[0.65rem]" style="border-color: var(--border); color: var(--muted);">{tag}</span>
-                  ))}
-                </span>
-              )}
-            </a>
-          </li>
+      <div class="space-y-4">
+        {years.map(year => (
+          <section class="animate space-y-4">
+            <div class="font-display font-semibold text-black dark:text-white">
+              {year}
+            </div>
+            <div>
+              <ul class="flex flex-col gap-4">
+                {posts[year].map((post) => (
+                  <li>
+                    <ArrowCard entry={post} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         ))}
-      </ul>
-
-      <nav id="writing-pagination" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm" aria-label="Pagination">
-        <button type="button" id="writing-prev" class="border-2 px-3 py-1" style="border-color: var(--border);" disabled>previous</button>
-        <span id="writing-page" class="text-xs" style="color: var(--muted);">page 1</span>
-        <button type="button" id="writing-next" class="border-2 px-3 py-1" style="border-color: var(--border);">next</button>
-      </nav>
+      </div>
     </div>
-  </div>
+  </Container>
 </PageLayout>
-
-<script>
-  const PAGE_SIZE = 6;
-  const search = document.getElementById("writing-search") as HTMLInputElement | null;
-  const list = document.getElementById("writing-list");
-  const items = Array.from(document.querySelectorAll<HTMLElement>(".writing-item"));
-  const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".tag-chip"));
-  const prev = document.getElementById("writing-prev") as HTMLButtonElement | null;
-  const next = document.getElementById("writing-next") as HTMLButtonElement | null;
-  const pageLabel = document.getElementById("writing-page");
-  const status = document.getElementById("writing-status");
-
-  let activeTag = "";
-  let page = 1;
-
-  function filteredItems(): HTMLElement[] {
-    const query = (search?.value ?? "").trim().toLowerCase();
-    return items.filter((item) => {
-      const title = item.dataset.title ?? "";
-      const description = item.dataset.description ?? "";
-      const tags = (item.dataset.tags ?? "").split(/\s+/).filter(Boolean);
-      const haystack = `${title} ${description} ${tags.join(" ")}`.toLowerCase();
-      const matchesQuery = !query || haystack.includes(query);
-      const matchesTag = !activeTag || tags.includes(activeTag);
-      return matchesQuery && matchesTag;
-    });
-  }
-
-  function render(): void {
-    const filtered = filteredItems();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    if (page > totalPages) page = totalPages;
-    const start = (page - 1) * PAGE_SIZE;
-    const visible = new Set(filtered.slice(start, start + PAGE_SIZE));
-
-    for (const item of items) {
-      item.style.display = visible.has(item) ? "" : "none";
-    }
-
-    if (pageLabel) pageLabel.textContent = `page ${page} of ${totalPages}`;
-    if (prev) prev.disabled = page <= 1;
-    if (next) next.disabled = page >= totalPages;
-    if (status) status.textContent = `${filtered.length} ${filtered.length === 1 ? "post" : "posts"}`;
-    if (list) list.hidden = filtered.length === 0;
-  }
-
-  search?.addEventListener("input", () => { page = 1; render(); });
-  prev?.addEventListener("click", () => { if (page > 1) { page--; render(); } });
-  next?.addEventListener("click", () => { page++; render(); });
-
-  for (const button of tagButtons) {
-    button.addEventListener("click", () => {
-      activeTag = button.dataset.tag ?? "";
-      for (const b of tagButtons) b.setAttribute("aria-pressed", String(b === button));
-      page = 1;
-      render();
-    });
-  }
-
-  render();
-</script>
-
-<style>
-  .tag-chip[aria-pressed="true"] {
-    background-color: var(--fg);
-    color: var(--bg);
-  }
-</style>

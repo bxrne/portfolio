@@ -1,0 +1,35 @@
+---
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import { SITE } from "@consts";
+
+const links = [
+  { href: "/writing", label: "writing" },
+  { href: "/work", label: "work" },
+  { href: "/reading", label: "reading" },
+  { href: "/talks", label: "talks" },
+  { href: "/about", label: "about" },
+];
+---
+
+<header>
+  <Container>
+    <div class="flex flex-wrap gap-y-2 justify-between items-baseline">
+      <Link href="/" underline={false}>
+        <div class="font-display text-lg font-semibold tracking-tight">
+          {SITE.NAME}
+        </div>
+      </Link>
+      <nav class="flex flex-wrap items-baseline gap-x-1 gap-y-1">
+        {links.map((link, index) => (
+          <Fragment>
+            <Link href={link.href} underline={false} class="font-display italic text-[1.05rem] hover:underline hover:underline-offset-4">
+              {link.label}
+            </Link>
+            {index < links.length - 1 && <span class="italic opacity-40" aria-hidden="true">{`/`}</span>}
+          </Fragment>
+        ))}
+      </nav>
+    </div>
+  </Container>
+</header>

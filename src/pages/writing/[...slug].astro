@@ -1,11 +1,10 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
+import BackToPrev from "@components/BackToPrev.astro";
 import { readingTime } from "@lib/utils";
-
-import TableOfContents from "@components/TableOfContents.astro";
-import ProjectLinks from "@components/ProjectLinks.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -19,26 +18,32 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"blog">;
 
 const post = Astro.props;
-const { Content, headings } = await post.render();
+const { Content } = await post.render();
 ---
 
 <PageLayout title={post.data.title} description={post.data.description}>
-  <div class="mx-auto px-4 pt-2 pb-20" style="max-width: 68rem;">
-    <div class="mt-6 mb-8">
-      <div class="flex items-center gap-2 text-xs" style="color: var(--muted)">
-        <FormattedDate date={post.data.date} />
-        <span>/</span>
-        <span>{readingTime(post.body)}</span>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/writing">
+        Back to writing
+      </BackToPrev>
+    </div>
+    <div class="space-y-1 my-10">
+      <div class="animate flex items-center gap-1.5">
+        <div class="font-base text-sm">
+          <FormattedDate date={post.data.date} />
+        </div>
+        &bull;
+        <div class="font-base text-sm">
+          {readingTime(post.body)}
+        </div>
       </div>
-      <h1 class="font-bold text-lg mt-2" style="color: var(--fg)">
+      <div class="animate text-2xl font-display font-semibold text-black dark:text-white">
         {post.data.title}
-      </h1>
-      <div class="my-2 text-md" style="color: var(--muted)">
-      <ProjectLinks repo={post.data.repoURL} demo={post.data.demoURL} />
       </div>
-    <TableOfContents headings={headings} />
-    <article>
+    </div>
+    <article class="animate">
       <Content />
     </article>
-  </div>
+  </Container>
 </PageLayout>

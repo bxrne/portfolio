@@ -1,7 +1,8 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import TableOfContents from "@components/TableOfContents.astro";
+import Container from "@components/Container.astro";
+import BackToPrev from "@components/BackToPrev.astro";
 import { dateRange } from "@lib/utils";
 
 export async function getStaticPaths() {
@@ -15,25 +16,29 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"work">;
 
 const item = Astro.props;
-const { Content, headings } = await item.render();
+const { Content } = await item.render();
 ---
 
 <PageLayout title={item.data.role} description={`${item.data.role} at ${item.data.company}`}>
-  <div class="mx-auto px-4 pt-2 pb-20" style="max-width: 68rem;">
-    <div class="mt-6 mb-8">
-      <div class="flex items-center gap-2 text-xs" style="color: var(--muted)">
-        <span>{dateRange(item.data.dateStart, item.data.dateEnd)}</span>
-        <span>/</span>
-        <span>{item.data.company}</span>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/work">
+        Back to work
+      </BackToPrev>
+    </div>
+    <div class="space-y-1 my-10">
+      <div class="animate text-sm opacity-75">
+        {dateRange(item.data.dateStart, item.data.dateEnd)}
       </div>
-      <h1 class="font-bold text-lg mt-2" style="color: var(--fg)">{item.data.role}</h1>
-      <div class="text-xs mt-2" style="color: var(--muted)">
+      <div class="animate text-2xl font-display font-semibold text-black dark:text-white">
+        {item.data.role}
+      </div>
+      <div class="animate text-sm opacity-75">
         {item.data.company}
       </div>
-      <TableOfContents headings={headings} />
-      <article>
-        <Content />
-      </article>
     </div>
-  </div>
+    <article class="animate">
+      <Content />
+    </article>
+  </Container>
 </PageLayout>

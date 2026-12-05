@@ -1,45 +1,52 @@
 ---
-import { getCollection } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import { READING } from "@consts";
 
-const readings = (await getCollection("reading"))
-  .filter((r) => !r.data.draft)
+const data = (await getCollection("reading"))
+  .filter(item => !item.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+type Acc = {
+  [year: string]: CollectionEntry<"reading">[];
+};
+
+const entries = data.reduce((acc: Acc, item) => {
+  const year = item.data.date.getFullYear().toString();
+  if (!acc[year]) {
+    acc[year] = [];
+  }
+  acc[year].push(item);
+  return acc;
+}, {});
+
+const years = Object.keys(entries).sort((a, b) => parseInt(b) - parseInt(a));
 ---
 
-<PageLayout title="Reading" description="Books and papers I've read and recommend.">
-  <div class="pt-4 pb-20">
-    <div class="border-2" style="border-color: var(--border);">
-      <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-        <span class="flex-1" style="text-align: center;">reading</span>
+<PageLayout title={READING.TITLE} description={READING.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate font-display text-2xl font-semibold text-black dark:text-white">
+        Reading
       </div>
-      <div class="divide-y-2" style="border-top: 2px solid var(--border);">
-        {readings.map((entry) => (
-          <div class="px-4 py-3 text-sm">
-            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <div class="min-w-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                {entry.data.url ? (
-                  <a href={entry.data.url} target="_blank" rel="noreferrer" class="no-bracket font-bold break-words">{entry.data.title}</a>
-                ) : (
-                  <span class="font-bold break-words">{entry.data.title}</span>
-                )}
-                <span class="text-xs" style="color: var(--muted);">{entry.data.author}</span>
-              </div>
-              <span class="text-xs shrink-0" style="color: var(--muted);">{formatDate(entry.data.date)}</span>
+      <div class="space-y-4">
+        {years.map(year => (
+          <section class="animate space-y-4">
+            <div class="font-display font-semibold text-black dark:text-white">
+              {year}
             </div>
-            {entry.data.tags && entry.data.tags.length > 0 && (
-              <div class="mt-2 flex flex-wrap gap-1.5">
-                {entry.data.tags.map((tag) => (
-                  <span class="border px-1.5 py-0.5 text-[0.65rem]" style="border-color: var(--border); color: var(--muted);">{tag}</span>
-                ))}
-              </div>
-            )}
-          </div>
+            <ul class="flex flex-col gap-4">
+              {entries[year].map((entry) => (
+                <li>
+                  <ArrowCard entry={entry} />
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
     </div>
-  </div>
+  </Container>
 </PageLayout>

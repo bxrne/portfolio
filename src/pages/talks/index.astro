@@ -1,38 +1,38 @@
 ---
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import FormattedDate from "@components/FormattedDate.astro";
+import { TALKS } from "@consts";
 
 const talks = (await getCollection("talks"))
-	.filter((t) => !t.data.draft)
-	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .filter((talk) => !talk.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<PageLayout title="Talks" description="Presentations and talks I've given.">
-	<div class="pt-4">
-		<div class="border-2" style="border-color: var(--border);">
-			<div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-				<span class="flex-1" style="text-align: center;">talks</span>
-			</div>
-			<div class="p-4">
-				<div class="flex flex-col gap-3">
-					{talks.map((talk) => (
-						<div>
-							<div class="flex items-start gap-3">
-								<div class="flex-1 min-w-0">
-									{talk.data.url ? (
-										<a href={talk.data.url} target="_blank" rel="noreferrer" class="no-bracket block">
-											<span class="text-sm font-bold">[{talk.data.title}]</span>
-										</a>
-									) : (
-										<span class="text-sm font-bold">{talk.data.title}</span>
-									)}
-									<div class="text-xs mt-0.5" style="color: var(--muted);">{talk.data.location} · {talk.data.date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}</div>
-								</div>
-							</div>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</div>
+<PageLayout title={TALKS.TITLE} description={TALKS.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate font-display text-2xl font-semibold text-black dark:text-white">
+        Talks
+      </div>
+      <ul class="flex flex-col gap-4">
+        {talks.map((talk) => (
+          <li class="animate">
+            <div class="font-display font-semibold text-black dark:text-white">
+              {talk.data.url ? (
+                <Link href={talk.data.url} external>{talk.data.title}</Link>
+              ) : (
+                talk.data.title
+              )}
+            </div>
+            <div class="text-sm opacity-75">
+              {talk.data.location} &bull; <FormattedDate date={talk.data.date} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
 </PageLayout>

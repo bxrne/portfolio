@@ -3,8 +3,8 @@ import type { Site, Metadata, Socials } from "@types";
 export const SITE: Site = {
 	NAME: "bxrne",
 	EMAIL: "adamrbyrne@gmail.com",
-	NUM_POSTS_ON_HOMEPAGE: 4,
-	NUM_WORKS_ON_HOMEPAGE: 4,
+	NUM_POSTS_ON_HOMEPAGE: 3,
+	NUM_WORKS_ON_HOMEPAGE: 3,
 };
 
 export const HOME: Metadata = {
@@ -39,8 +39,6 @@ export const ABOUT: Metadata = {
 		"Adam Byrne is a Sr Software Engineer at BJF Research & Development, working on self-healing architectures, AI driven tooling and platforms.",
 };
 
-
-
 export const SOCIALS: Socials = [
 	{
 		NAME: "GitHub",
@@ -53,5 +51,9 @@ export const SOCIALS: Socials = [
 	{
 		NAME: "Twitter",
 		HREF: "https://twitter.com/abxrne",
+	},
+	{
+		NAME: "tau",
+		HREF: "https://tau.bxrne.com",
 	},
 ];

@@ -12,7 +12,7 @@ export const GET: APIRoute = () =>
       "",
       "I studied through ISE (MSc), a programme built around graded industry residencies, so half the degree was spent shipping real code rather than studying it. That path took me through regulated medical device software, industrial inspection, and desktop application work before I specialised in infrastructure.",
       "",
-      "Outside of employment I build tau (https://tau.bxrne.com), a bitemporal database built around the idea that corrections are appends not edits over multi-dimensional layers. I also maintain dstest, deterministic simulation testing for Docker workloads scripted in Lua, and contribute to Kubernetes upstream.",
+      "In my spare time I build tau (https://tau.bxrne.com), a bitemporal database built around the idea that corrections are appends not edits over multi-dimensional layers. You can travel both time axes perfectly: perfect time travel. I also maintain dstest, deterministic simulation testing for Docker workloads scripted in Lua, and contribute to Kubernetes upstream.",
       "",
     ].join("\n"),
     {

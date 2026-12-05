@@ -7,7 +7,7 @@ tags: [databases, systems]
 
 **[repo](https://github.com/bxrne/tau)**, **[docs](https://tau.bxrne.com)**
 
-Tau stores data in a way that takes corrections seriously. Real-world measurements drift, get recalibrated, get restated. Tau treats every correction as a new layer rather than an edit, and the newest layer wins at query time. On top of that it ships a small query language, TauQL, for defining and deriving lenses: a stack of raw layers with valid and transaction time, a series derived lazily as an expression over other lenses, or a materialised view of such an expression that refreshes itself when its sources are corrected. The result is something closer to a time-series-native materialized view than a bolt-on feature.
+Tau stores data in a way that takes corrections seriously. Real-world measurements drift, get recalibrated, get restated. Tau treats every correction as a new layer rather than an edit, and the newest layer wins at query time. Because valid time and transaction time are both first-class, you can travel both time axes perfectly: perfect time travel. On top of that it ships a small query language, TauQL, for defining and deriving lenses: a stack of raw layers with valid and transaction time, a series derived lazily as an expression over other lenses, or a materialised view of such an expression that refreshes itself when its sources are corrected. The result is something closer to a time-series-native materialized view than a bolt-on feature.
 
 
 ## Why write another db?

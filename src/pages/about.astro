@@ -1,31 +1,36 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
 import { ABOUT } from "@consts";
 ---
 
 <PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-  <div class="pt-4">
-    <div class="border-2" style="border-color: var(--border);">
-      <div class="px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg);">about</div>
-      <div class="p-4 space-y-4 text-sm leading-relaxed max-w-prose">
+  <Container>
+    <div class="space-y-10">
+      <div class="animate font-display text-2xl font-semibold text-black dark:text-white">
+        About
+      </div>
+      <article class="animate space-y-4">
         <p>
           I am Adam Byrne. First cohort alum of
-          <a href="https://software-engineering.ie" target="_blank" rel="noreferrer" class="no-bracket">ISE</a>.
-          I work at BJF Research & Development as a Sr Software Engineer, working on self-healing
-          architectures, AI driven tooling and platforms.
+          <Link href="https://software-engineering.ie" external>ISE</Link>.
+          I work at BJF Research & Development as a Sr Software Engineer, working on
+          self-healing architectures, AI driven tooling and platforms.
         </p>
         <p>
-          I studied through ISE (MSc), a programme built around graded industry residencies, so half
-          the degree was spent shipping real code rather than studying it.
+          I studied through ISE (MSc), a programme built around graded industry residencies,
+          so half the degree was spent shipping real code rather than studying it.
         </p>
         <p>
-          Outside of work I build
-          <a href="https://tau.bxrne.com" target="_blank" rel="noreferrer" class="no-bracket">tau</a>,
-          a bitemporal database built around the idea that corrections are appends not edits over
-          multi-dimensional layers. I also maintain dstest, deterministic simulation testing for
-          Docker workloads scripted in Lua, and contribute to Kubernetes upstream.
+          In my spare time I build
+          <Link href="https://tau.bxrne.com" external>tau</Link>,
+          a bitemporal database built around the idea that corrections are appends not edits
+          over multi-dimensional layers. You can travel both time axes perfectly: perfect
+          time travel. I also maintain dstest, deterministic simulation
+          testing for Docker workloads scripted in Lua, and contribute to Kubernetes upstream.
         </p>
-      </div>
+      </article>
     </div>
-  </div>
+  </Container>
 </PageLayout>
