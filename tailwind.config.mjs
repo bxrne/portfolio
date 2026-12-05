@@ -9,9 +9,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", ...defaultTheme.fontFamily.sans],
-        serif: ["Lora", ...defaultTheme.fontFamily.serif],
-        display: ["Playfair Display", "Lora", ...defaultTheme.fontFamily.serif],
+        sans: ["Geist", ...defaultTheme.fontFamily.sans],
+        serif: ["Geist", ...defaultTheme.fontFamily.sans],
+        mono: ["Geist Mono", ...defaultTheme.fontFamily.mono],
+        display: ["Geist", ...defaultTheme.fontFamily.sans],
       },
     },
   },

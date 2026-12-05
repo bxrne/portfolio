@@ -1,19 +1,13 @@
 ---
 import "../styles/global.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/lora/400.css";
-import "@fontsource/lora/600.css";
-import "@fontsource/playfair-display/latin-400.css";
-import "@fontsource/playfair-display/latin-600.css";
-import "@fontsource/playfair-display/latin-400-italic.css";
-import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2";
-import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2";
-import lora400 from "@fontsource/lora/files/lora-latin-400-normal.woff2";
-import lora600 from "@fontsource/lora/files/lora-latin-600-normal.woff2";
-import playfair400 from "@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2";
-import playfair600 from "@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2";
-import playfair400Italic from "@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2";
+import "@fontsource/geist/latin-400.css";
+import "@fontsource/geist/latin-600.css";
+import "@fontsource/geist-mono/latin-400.css";
+import "@fontsource/geist-mono/latin-600.css";
+import geist400 from "@fontsource/geist/files/geist-latin-400-normal.woff2";
+import geist600 from "@fontsource/geist/files/geist-latin-600-normal.woff2";
+import geistMono400 from "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2";
+import geistMono600 from "@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff2";
 
 import { ClientRouter } from "astro:transitions";
 import { SITE } from "@consts";
@@ -42,13 +36,10 @@ const { title, description, image = "/icon-512.png" } = Astro.props;
 <meta name="generator" content={Astro.generator} />
 
 <!-- Font preloads -->
-<link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={inter600} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={lora400} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={lora600} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={playfair400} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={playfair600} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={playfair400Italic} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={geist400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={geist600} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={geistMono400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={geistMono600} as="font" type="font/woff2" crossorigin />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

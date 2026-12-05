@@ -23,7 +23,7 @@ const links = [
       <nav class="flex flex-wrap items-baseline gap-x-1 gap-y-1">
         {links.map((link, index) => (
           <Fragment>
-            <Link href={link.href} underline={false} class="font-display italic text-[1.05rem] hover:underline hover:underline-offset-4">
+            <Link href={link.href} underline={false} class="font-mono italic text-sm tracking-wide hover:underline hover:underline-offset-4">
               {link.label}
             </Link>
             {index < links.length - 1 && <span class="italic opacity-40" aria-hidden="true">{`/`}</span>}
