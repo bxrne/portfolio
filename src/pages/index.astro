@@ -6,63 +6,75 @@ import { HOME, SITE } from "@consts";
 import { readingTime } from "@lib/utils";
 
 const recentPosts = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
+  .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  }).format(date);
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-<h1 class="sr-only">Adam Byrne, software engineer. Deterministic simulation, correctness, and low-level performance.</h1>
-<div class="pt-4">
-	    <div class="border-2" style="border-color: var(--border);">
-	      <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-	        <span class="flex-1" style="text-align: center;">about</span>
-	      </div>
-	    <div class="p-4">
-  <img
-    src="/headshot.jpg"
-    alt="Adam Byrne"
-    class="float-left w-16 h-16 object-cover grayscale border-2 mr-3 mb-1"
-    style="border-color: var(--border);"
-  />
-
-  <p class="text-sm leading-relaxed">
-I’m Adam. I’ve been coding professionally since before the LLM boom and completed an MSc via ISE, spending half my degree shipping production software across industry residencies.
-
-I am currently a Senior Software Engineer at BJF R&D, working on self‑healing architectures, development automation and AI‑powered investment research.
-  </p>
-
-  <div class="clear-both"></div>
-</div>
-	    </div>
-
-    <div class="border-2 mt-5" style="border-color: var(--border);">
+  <h1 class="sr-only">Adam Byrne</h1>
+  <div class="pt-4">
+    <div class="border-2" style="border-color: var(--border);">
       <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-        <span class="flex-1" style="text-align: center;">projects</span>
+        <span class="flex-1" style="text-align: center;">about</span>
       </div>
-      <ProjectsCarousel />
+      <div class="p-4">
+        <img
+          src="/headshot.jpg"
+          alt="Adam Byrne"
+          class="float-left w-16 h-16 object-cover border-2 mr-3 mb-1"
+          style="border-color: var(--border);"
+          loading="eager"
+          decoding="async"
+          width="64"
+          height="64"
+        />
+        <p class="text-sm leading-relaxed">
+          I'm Adam. First cohort alum of
+          <a href="https://software-engineering.ie" target="_blank" rel="noreferrer" class="no-bracket">ISE</a>.
+          I work at BJF Research & Development as a Sr Software Engineer, working on self-healing
+          architectures, AI driven tooling and platforms.
+        </p>
+        <div class="clear-both"></div>
+      </div>
     </div>
 
     <div class="border-2 mt-5" style="border-color: var(--border);">
       <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
-        <span class="flex-1" style="text-align: center;">recent writing</span>
+        <span class="flex-1" style="text-align: center;">open source</span>
+      </div>
+      <div class="p-4">
+        <ProjectsCarousel />
+      </div>
+    </div>
+
+    <div class="border-2 mt-5" style="border-color: var(--border);">
+      <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
+        <span class="flex-1" style="text-align: center;">latest writing</span>
       </div>
       {recentPosts.map((post, index) => (
         <a
-          href={`/blog/${post.slug}`}
-          class="no-bracket flex items-start gap-3 p-3 hover:bg-black/5 transition-colors group"
-          style={`${index < recentPosts.length - 1 ? "border-bottom: 2px solid var(--border);" : ""}${index % 2 !== 0 ? " background-color: var(--card-bg);" : ""}`}
+          href={`/writing/${post.slug}`}
+          class="no-bracket block px-4 py-3 hover:bg-black/5"
+          style={index < recentPosts.length - 1 ? "border-bottom: 2px solid var(--border);" : ""}
         >
-          <div class="shrink-0 w-8 h-8 flex items-center justify-center text-xs font-mono" style="background-color: var(--card-bg); color: var(--muted);">
-            {String(index + 1).padStart(2, "0")}
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-medium">[{post.data.title}]</span>
-              <span class="text-xs shrink-0" style="color: var(--muted);">{readingTime(post.body)}</span>
-            </div>
-            <p class="text-xs mt-1 line-clamp-1" style="color: var(--muted);">{post.data.description}</p>
-          </div>
+          <span class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <span class="min-w-0">
+              <span class="text-sm font-medium block">{post.data.title}</span>
+              <span class="text-xs mt-1 block line-clamp-1" style="color: var(--muted);">{post.data.description}</span>
+            </span>
+            <span class="text-xs shrink-0 sm:text-right" style="color: var(--muted);">
+              <span class="block">{formatDate(post.data.date)}</span>
+              <span class="block">{readingTime(post.body ?? "")}</span>
+            </span>
+          </span>
         </a>
       ))}
     </div>
@@ -71,12 +83,12 @@ I am currently a Senior Software Engineer at BJF R&D, working on self‑healing 
       <div class="flex items-baseline gap-3 px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg); text-align: center;">
         <span class="flex-1" style="text-align: center;">elsewhere</span>
       </div>
-      <div class="p-3 text-sm flex flex-wrap gap-x-4 gap-y-1" style="border-color: var(--border);">
+      <div class="p-3 text-sm flex flex-wrap gap-x-4 gap-y-1">
         <a href="https://github.com/bxrne" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/bxrne" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://twitter.com/abxrne" target="_blank" rel="noreferrer">Twitter</a>
+        <a href="https://tau.bxrne.com" target="_blank" rel="noreferrer">tau</a>
       </div>
     </div>
-
   </div>
 </PageLayout>

@@ -225,6 +225,22 @@ a:hover {
   font-weight: bold;
 }
 
+/* Hide scrollbars everywhere */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent horizontal overflow */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Bracket-style links instead of underlines */
 a:not(.no-bracket):not(.nav-link):not(.block)::before {
   content: "[";

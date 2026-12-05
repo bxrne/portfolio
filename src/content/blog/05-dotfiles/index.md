@@ -4,6 +4,7 @@ description: "My collective configuration for dev on a Mac"
 date: "Aug 3 2025"
 demoURL:  "https://github.com/bxrne/dotfiles/tree/main"
 repoURL: "https://github.com/bxrne/dotfiles/tree/main"
+tags: [tools]
 ---
 
 > This has been overhauled on master (no MacOS)

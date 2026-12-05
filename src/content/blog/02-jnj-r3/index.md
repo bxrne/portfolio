@@ -2,6 +2,7 @@
 title: Cloud based Pharma and MedTech manufacturing
 date: 2024-08-30
 description: Working on the Cloud delivery team for the PAS-X MES system from Körber and inspection tooling for the MedTech manufacturing line on the EVA project.
+tags: [cloud, systems]
 ---
 
 ![Residency 3 - Johnson & Johnson](./cover.jpeg)

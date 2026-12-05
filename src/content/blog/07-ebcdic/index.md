@@ -4,6 +4,7 @@ description: "IBM's encoding for data on mainframes"
 date: "Nov 12 2025"
 demoURL:  "#"
 repoURL: "#"
+tags: [systems]
 --- 
 
 ## EBCDIC

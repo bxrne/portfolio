@@ -6,9 +6,8 @@ interface Props {
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { description } = Astro.props;
 
-const url = new URL(Astro.url.pathname, Astro.site).href;
 const siteUrl = new URL(Astro.site!).href;
 
 const sameAs = SOCIALS.map((social) => social.HREF);

@@ -2,6 +2,7 @@
 title: Financial analysis and cloud platform for investment funds
 date: 2025-05-09
 description: Developing a cloud platform for investment funds and financial analysis tools.
+tags: [cloud, ai]
 ---
 
 This was my 4th residency as part of [Immersive Software Engineering](https://software-engineering.ie) and I worked with [BJF Research](https://shannonsidecapital.com) on a cloud platform for investment funds and financial analysis tools. The goal of the project set for my placement was to automate much of the processes in judging a company/opportunity for investment with LLMs and other tools.

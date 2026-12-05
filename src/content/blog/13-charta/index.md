@@ -4,6 +4,7 @@ description: "From LLMs that write code, to agents that run tools, to formally v
 date: "Apr 27 2026"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/charta"
+tags: [agents, ai]
 ---
 
 > The argument behind this project is short. Phase one of LLMs in software was generating code from prose. Phase two is agents that can run tools and write code semi-autonomously. The honest phase three is generating from a formally verifiable intermediate representation, not from prose. SCXML state charts are a serious candidate for that IR, and `charta` is a small MCP server that lets an agent treat them that way.

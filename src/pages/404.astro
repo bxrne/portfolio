@@ -4,9 +4,9 @@ import { SITE } from "@consts";
 
 const links = [
   { href: "/", label: "home" },
-  { href: "/blog", label: "writing" },
+  { href: "/writing", label: "writing" },
   { href: "/work", label: "work" },
-  { href: "/reading-list", label: "reading" },
+  { href: "/reading", label: "reading" },
   { href: "/talks", label: "talks" },
   { href: "/about", label: "about" },
   { href: "/llms.txt", label: "llms.txt" },
@@ -27,7 +27,7 @@ The path you requested does not exist on this site. This response is a real HTTP
         {links.map(({ href, label }) => (
           <li><a href={href} class="no-bracket">{href === "/" ? "/" : `/${label}`}</a></li>
         ))}
-        <li><a href="/sitemap-index.xml">/sitemap-index.xml</a>, the full list of pages</li>
+        <li><a href="/sitemap.xml">/sitemap.xml</a>, the full list of pages</li>
         <li><a href="/rss.xml">/rss.xml</a>, the blog feed</li>
       </ul>
       <p>

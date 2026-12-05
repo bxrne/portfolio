@@ -10,7 +10,7 @@ export const SITE: Site = {
 export const HOME: Metadata = {
 	TITLE: "home",
 	DESCRIPTION:
-		"I'm Adam. I studied through ISE (MSc), a programme built around graded industry residencies, so half the degree was spent shipping real code rather than studying it. Outside of work I work on: dstest (deterministic simulation testing for Docker workloads, Lua-scripted) and tau (bitemporal database built around the idea that corrections are appends not edits, over multi-dim layers). I'm interested in deterministic simulation testing, correctness, and performance. I also contribute to Kubernetes upstream.",
+		"I'm Adam. First cohort alum of ISE. I work at BJF Research & Development as a Sr Software Engineer, working on self-healing architectures, AI driven tooling and platforms.",
 };
 
 export const BLOG: Metadata = {
@@ -36,7 +36,7 @@ export const TALKS: Metadata = {
 export const ABOUT: Metadata = {
 	TITLE: "about",
 	DESCRIPTION:
-		"Adam Byrne is a software engineer focused on deterministic simulation testing, correctness, and low-level performance.",
+		"Adam Byrne is a Sr Software Engineer at BJF Research & Development, working on self-healing architectures, AI driven tooling and platforms.",
 };
 
 

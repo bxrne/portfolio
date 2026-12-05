@@ -4,6 +4,7 @@ description: "Six permutation indexes, string interning, and a CRC-framed WAL"
 date: "Apr 17 2026"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/derive"
+tags: [databases, systems]
 ---
 
 > A small embeddable RDF 1.1 quad store written in Zig, focused on a single basic graph pattern lookup rather than full SPARQL.

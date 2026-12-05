@@ -4,6 +4,7 @@ description: "Mac is now Arch..."
 date: "Oct 1 2025"
 demoURL:  "https://github.com/bxrne/dotfiles/tree/master"
 repoURL: "https://github.com/bxrne/dotfiles/tree/master"
+tags: [tools, systems]
 --- 
 
 ![setup](./main.png)

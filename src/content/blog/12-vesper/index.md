@@ -4,6 +4,7 @@ description: "Building an OS from M-mode boot up to ELF parsing on QEMU virt, fo
 date: "Apr 30 2026"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/vesper"
+tags: [systems]
 ---
 
 > A 64-bit RISC-V kernel written from scratch in Rust 2024 edition. Zero crate dependencies. Boots on QEMU's virt machine, owns M-mode itself, and gets all the way to parsing ELF binaries off a Minix 3 filesystem on a virtio block device.

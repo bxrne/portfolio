@@ -4,6 +4,7 @@ description: "Real robustness via deterministic simulation. Write Lua scripts th
 date: "Jul 29 2026"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/dstest"
+tags: [testing, systems]
 ---
 
 Your container died mid-request. The logs show a 502 Gateway Timeout, then nothing.

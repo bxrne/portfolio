@@ -2,6 +2,7 @@
 title: "When the spec writes itself: agents in regulated enterprise software"
 description: "Why front-loaded SDLCs in regulated enterprise are a near-ideal substrate for agent-driven development, and what that means for Low-Code"
 date: "May 09 2026"
+tags: [agents, ai]
 ---
 
 > **TL;DR** In a front-loaded environment like regulated enterprise software, the requirements, validation procedures and design are thorough, leaving implementation much less ambiguous. Agents can take it from here, when set up with the right tools and guardrails.

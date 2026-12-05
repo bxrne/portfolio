@@ -2,6 +2,7 @@
 title: 5D Perception™️ with radar for ADAS
 date: 2023-12-14
 description: 5D Perception™️ - Radar only classification, tracking and freespace segmentation for autonomous vehicles in all weather conditions.
+tags: [robotics, ai]
 ---
 
 ![Residency 2 - Provizio](./provizio-pic.jpg)

@@ -4,20 +4,28 @@ import { ABOUT } from "@consts";
 ---
 
 <PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-<div class="pt-4">
-  <div class="border-2" style="border-color: var(--border);">
-    <div class="px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg);">about</div>
-    <div class="p-4 space-y-4 text-sm leading-relaxed max-w-prose">
-      <p>
-I am Adam Byrne, a software engineer focused on deterministic simulation testing, correctness, and low‑level performance. I completed an MSc via ISE, a programme built around graded industry residencies, so half the degree was spent shipping real code rather than studying it.
-      </p>
-      <p>
-Outside of work I maintain dstest, deterministic simulation testing for Docker workloads scripted in Lua, and tau, a bitemporal database built around the idea that corrections are appends not edits over multi‑dimensional layers. I also contribute to Kubernetes upstream.
-      </p>
-      <p>
-I am currently a Senior Software Engineer at BJF R&D, where I build self‑healing architectures, development automation and AI‑powered investment research.
-      </p>
+  <div class="pt-4">
+    <div class="border-2" style="border-color: var(--border);">
+      <div class="px-4 py-2 text-xs font-bold" style="background-color: var(--fg); color: var(--bg);">about</div>
+      <div class="p-4 space-y-4 text-sm leading-relaxed max-w-prose">
+        <p>
+          I am Adam Byrne. First cohort alum of
+          <a href="https://software-engineering.ie" target="_blank" rel="noreferrer" class="no-bracket">ISE</a>.
+          I work at BJF Research & Development as a Sr Software Engineer, working on self-healing
+          architectures, AI driven tooling and platforms.
+        </p>
+        <p>
+          I studied through ISE (MSc), a programme built around graded industry residencies, so half
+          the degree was spent shipping real code rather than studying it.
+        </p>
+        <p>
+          Outside of work I build
+          <a href="https://tau.bxrne.com" target="_blank" rel="noreferrer" class="no-bracket">tau</a>,
+          a bitemporal database built around the idea that corrections are appends not edits over
+          multi-dimensional layers. I also maintain dstest, deterministic simulation testing for
+          Docker workloads scripted in Lua, and contribute to Kubernetes upstream.
+        </p>
+      </div>
     </div>
   </div>
-</div>
 </PageLayout>

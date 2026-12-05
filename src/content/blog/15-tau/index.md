@@ -2,6 +2,7 @@
 title: "tau: a bitemporal time-series database with composition"
 date: 2026-06-13
 description: A deep dive into Tau, a time-series database designed with correctable time in mind. Explore its unique data model, layered architecture, and rigorous testing approach that sets it apart from traditional TSDBs.
+tags: [databases, systems]
 ---
 
 **[repo](https://github.com/bxrne/tau)**, **[docs](https://tau.bxrne.com)**

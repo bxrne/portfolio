@@ -4,6 +4,7 @@ description: "Teaching an LLM to use my editor instead of talking at me from a s
 date: "Jul 15 2026"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/clank.nvim"
+tags: [agents, tools, ai]
 ---
 
 **[repo](https://github.com/bxrne/clank.nvim)**
@@ -105,7 +106,7 @@ I land on the line, select the surrounding block, and run:
 :ClankFill
 ```
 
-The agent writes the guard clause properly. I review it in a few seconds, it looks right, I move on. This is the happy path I described in [Coding vs Learning with LLMs](/blog/08-ai-coding): I already knew what the code should do, I could picture the diff before it arrived, and verifying it was trivial. That is exactly where models are worth reaching for.
+The agent writes the guard clause properly. I review it in a few seconds, it looks right, I move on. This is the happy path I described in [Coding vs Learning with LLMs](/writing/08-ai-coding): I already knew what the code should do, I could picture the diff before it arrived, and verifying it was trivial. That is exactly where models are worth reaching for.
 
 ### The retry backoff question
 
@@ -139,4 +140,4 @@ Two things fall out of that.
 
 **Each command picks a different distance.** `:ClankFill` keeps me on the line, reading every token as it lands. `:ClankDo` lets me stop watching for a bit. `:ClankReview` does the looking and leaves the deciding. Those are not degrees of trust in the model, they are degrees of how much attention the task is worth, and I get to choose per task instead of per tool. That is the part a chat window cannot really give you: it is always the same distance, and it is always slightly too far away.
 
-However you feel about AI writing code, it is not going away, so the question worth arguing about is not how much to let it do but where to put it. Same place I landed [last time](/blog/08-ai-coding), from a different direction.
+However you feel about AI writing code, it is not going away, so the question worth arguing about is not how much to let it do but where to put it. Same place I landed [last time](/writing/08-ai-coding), from a different direction.

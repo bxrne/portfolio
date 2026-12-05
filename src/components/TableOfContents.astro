@@ -13,7 +13,7 @@ const { headings } = Astro.props;
 const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
-{filtered.length > 0 && (
+{filtered.length > 1 && (
   <nav class="mb-8 border-2 p-3" style="border-color: var(--border)">
     <h2 class="text-xs font-bold mb-2 uppercase tracking-wider" style="color: var(--muted)">Contents</h2>
     <div class="text-xs leading-relaxed" style="color: var(--muted)">

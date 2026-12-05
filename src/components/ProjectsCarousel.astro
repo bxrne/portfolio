@@ -1,95 +1,50 @@
 ---
 import Link from "@components/Link.astro";
+
+const projects = [
+  {
+    title: "dstest",
+    href: "https://github.com/bxrne/dstest",
+    site: undefined,
+    writeup: "/writing/17-dstest",
+    description:
+      "Deterministic simulation testing for containerized workloads. Same seed produces the same fault sequence forever: network partitions, disk throttling, OOM kills, process pauses. Lua scenarios verify invariants under injected chaos.",
+  },
+  {
+    title: "clank.nvim",
+    href: "https://github.com/bxrne/clank.nvim",
+    site: undefined,
+    writeup: "/writing/16-agentic-dev",
+    description:
+      "An LLM agent that writes into your editor instead of a chat bubble. Quickfix entries for review findings, inline fills for targeted edits, full GitHub PR checkout and review without touching a browser.",
+  },
+  {
+    title: "Tau",
+    href: "https://github.com/bxrne/tau",
+    site: "https://tau.bxrne.com",
+    writeup: "/writing/15-tau",
+    description:
+      "A bitemporal TSDB where corrections are appended as layers, not edits. Each layer is an immutable, ordered batch; newest wins at query time. Ships TauQL for point lookups, range scans, derived lenses, and materialised views.",
+  },
+];
 ---
 
-<div class="projects-carousel relative">
-  <div class="overflow-hidden">
-    <div class="embla">
-      <div class="embla__viewport">
-        <div class="embla__container flex">
-          <div class="embla__slide min-w-0 shrink-0 grow-0 basis-full p-4">
-            <h3 class="font-bold text-sm mb-2">dstest</h3>
-            <div class="text-xs text-muted mb-2 flex flex-wrap gap-x-3 gap-y-1">
-              <a target="_blank" rel="noreferrer" href="https://github.com/bxrne/dstest">github</a>
-              <Link href="/blog/17-dstest">writeup</Link>
-            </div>
-            <p class="text-xs leading-relaxed">Deterministic simulation testing for containerized workloads. Same seed produces the same fault sequence forever: network partitions, disk throttling, OOM kills, process pauses. Lua scenarios verify invariants under injected chaos. Inspired by FoundationDB's simulator and TigerBeetle's VOPR.</p>
-          </div>
-
-          <div class="embla__slide min-w-0 shrink-0 grow-0 basis-full p-4">
-            <h3 class="font-bold text-sm mb-2">clank.nvim</h3>
-            <div class="text-xs text-muted mb-2 flex flex-wrap gap-x-3 gap-y-1">
-              <a target="_blank" rel="noreferrer" href="https://github.com/bxrne/clank.nvim">github</a>
-              <Link href="/blog/16-agentic-dev">writeup</Link>
-            </div>
-            <p class="text-xs leading-relaxed">An LLM agent that writes into your editor instead of a chat bubble. Quickfix entries for review findings, inline fills for targeted edits, full GitHub PR checkout and review without touching a browser. The model drives your existing navigation primitives.</p>
-          </div>
-
-          <div class="embla__slide min-w-0 shrink-0 grow-0 basis-full p-4">
-            <h3 class="font-bold text-sm mb-2">Tau</h3>
-            <div class="text-xs text-muted mb-2 flex flex-wrap gap-x-3 gap-y-1">
-              <a target="_blank" rel="noreferrer" href="https://tau.bxrne.com">site</a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/bxrne/tau">github</a>
-              <Link href="/blog/15-tau">writeup</Link>
-            </div>
-            <p class="text-xs leading-relaxed">A bitemporal TSDB where corrections are appended as layers, not edits. Each layer is an immutable, ordered batch; newest wins at query time. Ships TauQL for point lookups, range scans, derived lenses, and materialised views. Tested against a reference oracle under fault injection.</p>
-          </div>
-        </div>
+<ul class="flex flex-col gap-3">
+  {projects.map((project) => (
+    <li class="border-2 p-4" style="border-color: var(--border);">
+      <h3 class="font-bold text-sm mb-2">
+        {project.site ? (
+          <a href={project.site} target="_blank" rel="noreferrer" class="no-bracket">{project.title}</a>
+        ) : (
+          project.title
+        )}
+      </h3>
+      <div class="text-xs text-muted mb-2 flex flex-wrap gap-x-3 gap-y-1">
+        {project.site && <a target="_blank" rel="noreferrer" href={project.site}>site</a>}
+        <a target="_blank" rel="noreferrer" href={project.href}>github</a>
+        <Link href={project.writeup}>writeup</Link>
       </div>
-
-      <div class="flex items-center justify-between border-t-2 border-black p-2">
-        <button
-          class="embla__prev border-2 border-black px-2 py-1 text-xs hover:bg-black hover:text-white"
-          aria-label="Previous"
-        >
-          &larr;
-        </button>
-        <div class="flex gap-2 items-center">
-          <button class="embla__dot w-2 h-2 border border-black bg-black" data-index="0"></button>
-          <button class="embla__dot w-2 h-2 border border-black" data-index="1"></button>
-          <button class="embla__dot w-2 h-2 border border-black" data-index="2"></button>
-        </div>
-        <button
-          class="embla__next border-2 border-black px-2 py-1 text-xs hover:bg-black hover:text-white"
-          aria-label="Next"
-        >
-          &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  import EmblaCarousel from "embla-carousel";
-
-  const node = document.querySelector<HTMLElement>(".embla__viewport");
-  if (node) {
-    const embla = EmblaCarousel(node, { loop: true });
-
-    const prev = document.querySelector<HTMLButtonElement>(".embla__prev")!;
-    const next = document.querySelector<HTMLButtonElement>(".embla__next")!;
-    const dots = document.querySelectorAll<HTMLButtonElement>(".embla__dot");
-
-    prev.addEventListener("click", () => embla.scrollPrev());
-    next.addEventListener("click", () => embla.scrollNext());
-
-    function updateDots() {
-      const idx = embla.selectedScrollSnap();
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("bg-black", i === idx);
-        dot.classList.toggle("bg-white", i !== idx);
-      });
-    }
-
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const i = parseInt(dot.dataset.index ?? "0");
-        embla.scrollTo(i);
-      });
-    });
-
-    embla.on("select", updateDots);
-    updateDots();
-  }
-</script>
+      <p class="text-xs leading-relaxed">{project.description}</p>
+    </li>
+  ))}
+</ul>

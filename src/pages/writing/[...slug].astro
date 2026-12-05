@@ -34,7 +34,7 @@ const { Content, headings } = await post.render();
         {post.data.title}
       </h1>
       <div class="my-2 text-md" style="color: var(--muted)">
-	      <ProjectLinks repo={post.data.repoURL} demo={post.data.demoURL} />
+      <ProjectLinks repo={post.data.repoURL} demo={post.data.demoURL} />
       </div>
     <TableOfContents headings={headings} />
     <article>

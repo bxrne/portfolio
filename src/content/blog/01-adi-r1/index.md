@@ -2,6 +2,7 @@
 title: LiDAR Robotic Teleoperation 
 date: 2023-08-14
 description: Enabling real-time remote control of UR6e robotic arm using your hand, for increased efficiency on assembly lines without shutdowns.
+tags: [robotics, systems]
 ---
 
 ![Residency 1 - Analog Devices](./adi-pic.jpg)

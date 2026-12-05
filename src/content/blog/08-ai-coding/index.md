@@ -4,6 +4,7 @@ description: "The good, the bad and the you're absolutely right!"
 date: "Mar 13 2026"
 demoURL: "#"
 repoURL: "#"
+tags: [ai]
 ---
 
 > The good, the bad and the value of trudging through uncertainty

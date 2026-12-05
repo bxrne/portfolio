@@ -9,6 +9,7 @@ const blog = defineCollection({
 		draft: z.boolean().optional(),
 		repoURL: z.string().optional(),
 		demoURL: z.string().optional(),
+		tags: z.array(z.string()).optional(),
 	}),
 });
 

@@ -4,6 +4,7 @@ description: "OpenRocket files in, RK4 integration, ECS systems, and a quant-fin
 date: "May 14 2025"
 demoURL: "#"
 repoURL: "https://github.com/bxrne/launchrail"
+tags: [systems]
 ---
 
 > A high-powered rocket simulator written in Go. The unusual bit is the turbulence model, which treats wind as a Geometric Brownian Motion process lifted from option pricing.
