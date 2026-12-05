@@ -17,6 +17,20 @@
   --card-bg: #ffffff;
 }
 
+[data-theme="warm-dark"] {
+  --bg: #141210;
+  --fg: #f2eee6;
+  --muted: #a7a096;
+  --border: #3a342c;
+  --accent: #c6a87c;
+  --selection-bg: #c6a87c;
+  --selection-fg: #141210;
+  --hover-bg: #c6a87c;
+  --hover-fg: #141210;
+  --link: #f2eee6;
+  --card-bg: #1c1916;
+}
+
 [data-theme="monokai"] {
   --bg: #272822;
   --fg: #f8f8f2;
@@ -219,7 +233,7 @@ a {
 }
 
 a:hover {
-  color:black;
+  color: var(--accent);
   cursor: pointer;
   text-decoration: none;
   font-weight: bold;
@@ -256,7 +270,7 @@ a:not(.no-bracket):not(.nav-link):not(.block)::after {
 }
 
 .prose a:hover {
-  color:black;
+  color: var(--accent);
   cursor: pointer;
   text-decoration: none;
   font-weight: bold;
